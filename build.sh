@@ -147,5 +147,21 @@ cat > "${OUT_DIR}/meta.json" <<EOF
 {"id":"${PLUGIN_ID}","artifact":{"fileName":"${PLUGIN_ID}.dll","version":"${PLUGIN_VERSION}","category":"release","type":"plugin","gameVersion":"${GAME_VERSION}","downloadUrl":null,"downloadURL":null,"hash":"sha256:${SHA256}","extends":null,"dependencies":[],"incompatibilities":[]}}
 EOF
 
+OUT_ZIP="${OUT_DIR}/${PLUGIN_ID}-${PLUGIN_VERSION}.zip"
+python3 -c '
+import os, sys, zipfile
+zip_path, dll_path, readme_path, license_path = sys.argv[1:5]
+with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    zf.write(dll_path, os.path.basename(dll_path))
+    if os.path.isfile(readme_path):
+        zf.write(readme_path, "README.md")
+    if os.path.isfile(license_path):
+        zf.write(license_path, "LICENSE")
+' "$OUT_ZIP" "$OUT_DLL" "${PROJECT_DIR}/README.md" "${PROJECT_DIR}/LICENSE"
+
+ZIP_SHA256="$(sha256sum "$OUT_ZIP" | awk '{print $1}')"
+
 echo "Built: ${OUT_DLL}"
-echo "SHA256: ${SHA256}"
+echo "DLL SHA256: ${SHA256}"
+echo "Archive: ${OUT_ZIP}"
+echo "ZIP SHA256: ${ZIP_SHA256}"

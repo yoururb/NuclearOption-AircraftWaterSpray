@@ -19,11 +19,11 @@ In accordance with the [NOMNOM Mod Submission Policy](https://github.com/KopterB
 
 ## Installation
 ### Via NOMM (Recommended)
-Download `AircraftWaterSpray.dll` from the latest GitHub Release and import it in NOMM (**Add From Files**), or install directly once listed in NOMNOM.
+Download `AircraftWaterSpray-1.3.2.zip` from the latest GitHub Release and import it in NOMM (**Add From Files**), or install directly once listed in NOMNOM.
 
 ### Manual (BepInEx 5)
 1. Ensure **BepInEx 5** is installed in your Nuclear Option directory.
-2. Copy `AircraftWaterSpray.dll` into `<Nuclear Option>/BepInEx/plugins/AircraftWaterSpray/`.
+2. Extract `AircraftWaterSpray-1.3.2.zip` into `<Nuclear Option>/BepInEx/plugins/AircraftWaterSpray/`.
 
 ## Configuration
 Edit `<Nuclear Option>/BepInEx/config/com.aircraftwaterspray.nuclearoption.cfg` (or use BepInEx Configuration Manager with `F1` in-game):
