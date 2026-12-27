@@ -1,0 +1,77 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>AircraftWaterSpray</AssemblyName>
+    <RootNamespace>AircraftWaterSpray</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>1.3.2</Version>
+
+    <!-- XDG-compliant / portable GameDir resolution (override via -p:GameDir=... or GAME_DIR env var) -->
+    <_XdgDataHome Condition="'$(XDG_DATA_HOME)' != ''">$(XDG_DATA_HOME)</_XdgDataHome>
+    <_XdgDataHome Condition="'$(_XdgDataHome)' == '' and '$(HOME)' != ''">$(HOME)/.local/share</_XdgDataHome>
+
+    <GameDir Condition="'$(GameDir)' == '' and '$(GAME_DIR)' != ''">$(GAME_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' and '$(_XdgDataHome)' != '' and Exists('$(_XdgDataHome)/Steam/steamapps/common/Nuclear Option/NuclearOption_Data/Managed/Assembly-CSharp.dll')">$(_XdgDataHome)/Steam/steamapps/common/Nuclear Option</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' and '$(HOME)' != '' and Exists('$(HOME)/.steam/steam/steamapps/common/Nuclear Option/NuclearOption_Data/Managed/Assembly-CSharp.dll')">$(HOME)/.steam/steam/steamapps/common/Nuclear Option</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\NuclearOption_Data\Managed\Assembly-CSharp.dll')">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option</GameDir>
+
+    <ManagedDir Condition="'$(ManagedDir)' == '' and '$(MANAGED_DIR)' != ''">$(MANAGED_DIR)</ManagedDir>
+    <ManagedDir Condition="'$(ManagedDir)' == '' and '$(GameDir)' != ''">$(GameDir)/NuclearOption_Data/Managed</ManagedDir>
+
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == '' and '$(BEPINEX_CORE)' != ''">$(BEPINEX_CORE)</BepInExCoreDir>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == '' and '$(GameDir)' != ''">$(GameDir)/BepInEx/core</BepInExCoreDir>
+  </PropertyGroup>
+
+  <Target Name="VerifyGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(ManagedDir)' == '' or !Exists('$(ManagedDir)/Assembly-CSharp.dll')"
+           Text="Could not locate Nuclear Option managed assemblies. Set GAME_DIR or pass -p:GameDir=&quot;/path/to/Nuclear Option&quot;." />
+    <Error Condition="'$(BepInExCoreDir)' == '' or !Exists('$(BepInExCoreDir)/BepInEx.dll')"
+           Text="Could not locate BepInEx 5 core assemblies in '$(BepInExCoreDir)'. Ensure BepInEx 5 is installed or set BEPINEX_CORE." />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCoreDir)/BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCoreDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedDir)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mirage">
+      <HintPath>$(ManagedDir)/Mirage.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedDir)/UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(ManagedDir)/UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(ManagedDir)/UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>$(ManagedDir)/UnityEngine.ParticleSystemModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(ManagedDir)/UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
